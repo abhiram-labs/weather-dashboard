@@ -1,0 +1,14 @@
+# OpenSSL vulnerabilities
+CVE-2026-107494
+CVE-2026-124709
+
+# msgpack vulnerabilities
+CVE-2026-114613
+GHSA-6v7p-g79w-8964
+
+# setuptools vulnerability
+CVE-2025-47273
+
+# urllib3 vulnerabilities
+CVE-2026-97687
+CVE-2026-97689
