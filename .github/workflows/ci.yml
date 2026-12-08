@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -63,3 +65,15 @@ jobs:
         with:
           target: 'http://localhost:8000'
           allow_issue_writing: false
+
+      - name: SonarQube Cloud Scan
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          projectBaseDir: .
+          args: >
+            -Dsonar.organization=abhiram-devops-labs
+            -Dsonar.projectKey=abhiram-devops-labs-weather-dashboard
+            -Dsonar.sources=.
+            -Dsonar.exclusions=.venv/**,tests/**,**/__pycache__/**
