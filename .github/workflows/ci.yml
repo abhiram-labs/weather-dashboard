@@ -91,3 +91,15 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}  # https://sonarcloud.io/
+
+  deploy:
+    name: Deploy to EC2
+    needs: build
+    runs-on: first-runner-label
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Deploy Weather Dashboard
+        run: docker compose up -d --pull always --force-recreate

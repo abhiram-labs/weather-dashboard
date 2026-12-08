@@ -1,0 +1,5 @@
+services:
+  app:
+    image: abhiramlabs/weather-dashboard:latest
+    ports:
+      - "8000:8000"
