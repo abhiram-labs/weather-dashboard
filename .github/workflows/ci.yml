@@ -1,0 +1,34 @@
+# Goal: Automate CI checks for the Weather Dashboard
+# This workflow will eventually build, test, and scan our application.
+
+name: Weather Dashboard CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:    # Run workflow when someone asks to merge code changes into main
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build and Verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run automated tests
+        run: python -m pytest -v
+
+      - name: Build Docker image
+        run: docker build -t weather-dashboard .
