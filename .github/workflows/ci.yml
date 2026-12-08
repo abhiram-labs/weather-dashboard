@@ -58,7 +58,11 @@ jobs:
         with:
           context: .
           push: true
+          load: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/weather-dashboard:latest
+
+      - name: Tag image for local scans
+        run: docker tag ${{ vars.DOCKERHUB_USERNAME }}/weather-dashboard:latest weather-dashboard:latest
 
       - name: Scan Docker image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
