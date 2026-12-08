@@ -12,3 +12,6 @@ CVE-2025-47273
 # urllib3 vulnerabilities
 CVE-2026-97687
 CVE-2026-97689
+
+# libzstd vulnerability
+CVE-2026-124851
