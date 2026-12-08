@@ -66,14 +66,11 @@ jobs:
           target: 'http://localhost:8000'
           allow_issue_writing: false
 
-      - name: SonarQube Cloud Scan
-        uses: SonarSource/sonarqube-scan-action@v6
+      - name: SonarQube Server Scan
+        uses: SonarSource/sonarqube-scan-action@v8.2.1
+        with:
+          # args: "-Dsonar.qualitygate.wait=true"
+          args: "-Dsonar.qualitygate.wait=false"
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        with:
-          projectBaseDir: .
-          args: >
-            -Dsonar.organization=abhiram-devops-labs
-            -Dsonar.projectKey=abhiram-devops-labs-weather-dashboard
-            -Dsonar.sources=.
-            -Dsonar.exclusions=.venv/**,tests/**,**/__pycache__/**
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}  # https://sonarcloud.io/
